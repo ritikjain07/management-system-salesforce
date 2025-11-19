@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title="Accounts" icon-name="standard:account">
+        <div class="slds-m-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            
+            <template if:true={hasAccounts}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={accounts}
+                    columns={columns}
+                    hide-checkbox-column="true">
+                </lightning-datatable>
+            </template>
+            
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    Error loading accounts. Please try again.
+                </div>
+            </template>
+            
+            <template if:false={hasAccounts}>
+                <template if:false={isLoading}>
+                    <template if:false={error}>
+                        <div class="slds-text-align_center slds-p-around_medium">
+                            <p>No accounts found.</p>
+                        </div>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
